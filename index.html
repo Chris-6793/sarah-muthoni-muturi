@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SARAH MUTHONI MUTURI | Creative &amp; AI Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">SARAH MUTHONI MUTURI</div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-target="studio" type="button">Photo &amp; Video Studio</button>
+      <button class="nav-btn" data-target="music" type="button">Music Hub</button>
+      <button class="nav-btn" data-target="game" type="button">Fancy Game</button>
+      <button class="nav-btn" data-target="ai" type="button">AI Assistant</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Photo & Video Editor -->
+    <section id="studio" class="tab-content active">
+      <h2>Photo &amp; Video Studio</h2>
+      <p>Upload a photo or video to edit filters in real time and download your creation.</p>
+
+      <div id="editor-workspace" class="workspace-box studio-grid">
+        <!-- Left: Media Preview Area -->
+        <div class="preview-area">
+          <div class="upload-bar">
+            <label for="mediaUpload" class="action-btn">Upload Photo / Video</label>
+            <input type="file" id="mediaUpload" accept="image/*,video/*" hidden>
+            <button id="downloadMediaBtn" class="action-btn success" type="button" disabled>Download Edited Image / Frame</button>
+          </div>
+
+          <div class="media-stage" id="mediaStage">
+            <p id="placeholderText">No media loaded yet. Click "Upload Photo / Video" to begin.</p>
+            <canvas id="photoCanvas"></canvas>
+            <video id="videoPlayer" controls></video>
+          </div>
+        </div>
+
+        <!-- Right: Filter Controls -->
+        <div class="controls-area">
+          <h3>Adjustments</h3>
+
+          <div class="slider-group">
+            <label for="brightness">Brightness: <span id="val-brightness">100%</span></label>
+            <input type="range" id="brightness" min="0" max="200" value="100">
+          </div>
+
+          <div class="slider-group">
+            <label for="contrast">Contrast: <span id="val-contrast">100%</span></label>
+            <input type="range" id="contrast" min="0" max="200" value="100">
+          </div>
+
+          <div class="slider-group">
+            <label for="saturate">Saturation: <span id="val-saturate">100%</span></label>
+            <input type="range" id="saturate" min="0" max="200" value="100">
+          </div>
+
+          <div class="slider-group">
+            <label for="grayscale">Grayscale: <span id="val-grayscale">0%</span></label>
+            <input type="range" id="grayscale" min="0" max="100" value="0">
+          </div>
+
+          <div class="slider-group">
+            <label for="sepia">Sepia: <span id="val-sepia">0%</span></label>
+            <input type="range" id="sepia" min="0" max="100" value="0">
+          </div>
+
+          <div class="slider-group">
+            <label for="blur">Blur: <span id="val-blur">0px</span></label>
+            <input type="range" id="blur" min="0" max="10" value="0">
+          </div>
+
+          <h3>Quick Presets</h3>
+          <div class="preset-buttons">
+            <button class="preset-btn" data-preset="vintage" type="button">Vintage</button>
+            <button class="preset-btn" data-preset="cyber" type="button">Cyber Glow</button>
+            <button class="preset-btn" data-preset="noir" type="button">Noir B&amp;W</button>
+            <button class="preset-btn reset" data-preset="reset" type="button">Reset All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Music Downloader -->
+    <section id="music" class="tab-content">
+      <h2>Music Lounge &amp; Downloads</h2>
+      <p>Play synthesized beats and ambient tracks directly in your browser, or download them as <strong>.WAV</strong> files.</p>
+
+      <div id="music-list" class="workspace-box">
+        <div class="now-playing-bar">
+          <div>
+            <span class="now-label">NOW PLAYING:</span>
+            <strong id="nowPlayingTitle">None selected</strong>
+          </div>
+          <button id="stopMusicBtn" class="action-btn danger" type="button" disabled>Stop</button>
+        </div>
+
+        <div id="trackCards" class="track-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Fancy Game -->
+    <section id="game" class="tab-content">
+      <h2>Neon Star Runner</h2>
+      <p>Use <strong>Up / Down Arrows</strong>, <strong>W / S</strong>, or move your mouse/finger on the screen to dodge laser walls and collect golden orbs!</p>
+
+      <div class="workspace-box game-wrapper">
+        <div class="game-hud">
+          <div class="score-pill">Score: <strong id="gameScore">0</strong></div>
+          <div class="score-pill best">Best Score: <strong id="gameHighScore">0</strong></div>
+          <button id="startGameBtn" class="action-btn" type="button">Start / Restart Game</button>
+        </div>
+        <canvas id="gameCanvas" width="860" height="400"></canvas>
+      </div>
+    </section>
+
+    <!-- Section 4: AI Assistant -->
+    <section id="ai" class="tab-content">
+      <h2>Sarah AI Assistant</h2>
+      <p>Chat with Sarah AI for editing ideas, music inspiration, game tips, or general questions.</p>
+
+      <div id="chat-window" class="workspace-box ai-box">
+        <div class="ai-config-bar">
+          <div class="ai-key-group">
+            <input type="password" id="geminiApiKeyInput" placeholder="Optional: Paste Gemini API Key for live AI...">
+            <button id="saveApiKeyBtn" class="action-btn" type="button">Save Key</button>
+            <button id="clearChatBtn" class="action-btn danger" type="button">Clear Chat</button>
+          </div>
+          <span id="aiModeBadge" class="ai-badge offline">Built-in Assistant Mode</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask Sarah AI anything..." autocomplete="off" required>
+          <button type="submit" id="sendChatBtn" class="action-btn success">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
